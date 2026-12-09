@@ -127,6 +127,13 @@ button{font-family:inherit}
 .kb-ikon svg{width:22px;height:22px;fill:var(--ungu-terang)}
 .kb-tengah{min-width:0;flex:1}
 .kb-nama{font-size:13.5px;font-weight:600;line-height:1.35;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.kb-sub{font-size:11px;color:var(--redup);margin-top:2px}
+.lencana.selesai{background:rgba(52,199,123,.18);color:#7fe6ae;border-color:rgba(52,199,123,.45)}
+.baris.akhir .gelembung{border-color:rgba(52,199,123,.55);box-shadow:0 0 0 1px rgba(52,199,123,.22),0 2px 8px rgba(0,0,0,.35)}
+.chip-tag{display:none;align-items:center;gap:6px;background:rgba(139,92,246,.18);border:1px solid rgba(139,92,246,.5);color:var(--ungu-pucat);font-size:11px;font-weight:700;padding:2px 5px 2px 9px;border-radius:999px;margin-left:4px}
+.chip-tag button{background:none;border:none;color:var(--ungu-pucat);cursor:pointer;padding:1px;display:flex}
+.chip-tag button svg{width:12px;height:12px;fill:currentColor}
+.sembunyi-file{position:absolute;width:1px;height:1px;opacity:0;pointer-events:none;overflow:hidden}
 .kb-tombol{display:flex;gap:7px;flex:none}
 .btn-ungu{background:var(--ungu2);color:#fff;border:none;padding:8px 14px;border-radius:9px;font-size:12.5px;font-weight:650;cursor:pointer;text-decoration:none;display:inline-flex;align-items:center;gap:6px}
 .btn-ungu svg{width:15px;height:15px;fill:#fff}
@@ -332,8 +339,8 @@ body.tersembunyi *,body.tersembunyi *::before,body.tersembunyi *::after{animatio
   <div id="hasil"></div>
   <div id="barbalas"><span class="bb-teks" id="barbalasTeks"></span><button id="barbalasTutup" title="Batal membalas"><svg viewBox="0 0 24 24"><path d="M19 6.41 17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12z"/></svg></button></div>
   <div class="inputbar">
-    <input type="file" id="pilihBerkas" style="display:none">
-    <input type="file" id="pilihGambar" accept="image/*" style="display:none">
+    <input type="file" id="pilihBerkas" class="sembunyi-file" multiple>
+    <input type="file" id="pilihGambar" class="sembunyi-file" accept="image/*">
     <div class="menu-plus" id="menuPlus">
       <button data-menu="berkas"><svg viewBox="0 0 24 24"><path d="M21.7 13.3l-6.8 6.8a7.96 7.96 0 0 1-11.3 0 7.96 7.96 0 0 1 0-11.3l7.4-7.4a5.65 5.65 0 0 1 8 8l-7.4 7.4a3.77 3.77 0 0 1-5.3 0 3.77 3.77 0 0 1 0-5.3l6.8-6.8 1.3 1.3-6.8 6.8a1.9 1.9 0 0 0 0 2.7 1.9 1.9 0 0 0 2.7 0l7.4-7.4a3.77 3.77 0 0 0 0-5.3 3.77 3.77 0 0 0-5.3 0l-7.4 7.4a6.03 6.03 0 0 0 0 8.5 6.03 6.03 0 0 0 8.5 0l6.8-6.8 1.4 1.4z"/></svg>Lampirkan Berkas</button>
       <button data-menu="gambar"><svg viewBox="0 0 24 24"><path d="M21 19V5a2 2 0 0 0-2-2H5a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2zM8.5 13.5l2.5 3.01L14.5 12l4.5 6H5l3.5-4.5z"/></svg>Kirim Gambar</button>
@@ -341,7 +348,7 @@ body.tersembunyi *,body.tersembunyi *::before,body.tersembunyi *::after{animatio
     </div>
     <button class="btn-plus" id="btnPlus" title="Tambah lampiran"><svg viewBox="0 0 24 24"><path d="M19 13h-6v6h-2v-6H5v-2h6V5h2v6h6v2z"/></svg></button>
     <div class="bungkus">
-      <div class="b-atas"><span>Ke:</span><select id="tujuan"><option value="SEMUA">Semua</option></select></div>
+      <div class="b-atas"><span>Ke:</span><select id="tujuan"><option value="SEMUA">Semua</option></select><span class="chip-tag" id="chipTag"></span></div>
       <textarea id="teks" rows="1" placeholder="Tulis pesan ke Muse Relay"></textarea>
     </div>
     <button class="btn-kirim" id="btnKirim" title="Kirim pesan"><svg viewBox="0 0 24 24"><path d="M3.4 20.4l18.3-8.5c.8-.4.8-1.5 0-1.9L3.4 1.6c-.7-.3-1.4.2-1.4 1L2 9.1c0 .5.4.9.9 1L17 12 2.9 13.9c-.5.1-.9.5-.9 1l-.1 6.5c0 .8.7 1.3 1.5 1z"/></svg><span>Kirim</span></button>
@@ -351,7 +358,7 @@ body.tersembunyi *,body.tersembunyi *::before,body.tersembunyi *::after{animatio
 <div id="lightbox">
   <div class="lb-kepala">
     <div class="lb-nama" id="lbNama"></div>
-    <a class="lb-btn" id="lbUnduh" href="#" target="_blank" rel="noopener" title="Unduh berkas asli"><svg viewBox="0 0 24 24"><path d="M19 9h-4V3H9v6H5l7 7 7-7zM5 18v2h14v-2H5z"/></svg></a>
+    <button class="lb-btn" id="lbUnduh" type="button" title="Unduh berkas asli (tersimpan di folder Unduhan/Downloads)"><svg viewBox="0 0 24 24"><path d="M19 9h-4V3H9v6H5l7 7 7-7zM5 18v2h14v-2H5z"/></svg></button>
     <button class="lb-btn" id="lbTutup" title="Tutup"><svg viewBox="0 0 24 24"><path d="M19 6.41 17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12z"/></svg></button>
   </div>
   <div class="lb-isi" id="lbIsi"></div>
@@ -538,26 +545,40 @@ function cocokProyek(teks, num){
   return new RegExp('EP\\s?' + num + '(?!\\d)', 'i').test(teks || '');
 }
 function tombolUnduh(m, berkas, kelas){
-  if(berkas.urls.length === 1) return `<a class="${kelas}" href="${berkas.urls[0]}" target="_blank" rel="noopener">${IKON_UNDUH}Unduh</a>`;
-  return `<button class="${kelas}" data-unduh="${m.id}">${IKON_UNDUH}Unduh</button>`;
+  // Selalu tombol unduh blob (bukan tautan langsung): tautan lintas origin ke
+  // Supabase mengabaikan atribut download di banyak browser HP, sehingga nama
+  // berkas hilang dan pengguna bingung berkasnya tersimpan di mana.
+  const label = berkas.urls.length > 1 ? 'Unduh (' + berkas.urls.length + ' bagian)' : 'Unduh';
+  return `<button class="${kelas}" data-unduh-b="${m.id}">${IKON_UNDUH}${label}</button>`;
 }
 function kartuBerkasHTML(m, berkas){
   return `<div class="kartu-berkas"><div class="kb-ikon">${IKON_BERKAS}</div>` +
-    `<div class="kb-tengah"><div class="kb-nama">${esc(berkas.nama)}</div></div>` +
+    `<div class="kb-tengah"><div class="kb-nama">${esc(berkas.nama)}</div><div class="kb-sub">Unduh → tersimpan di folder Unduhan/Downloads</div></div>` +
     `<div class="kb-tombol"><button class="btn-hantu" data-detail="${m.id}">Detail</button>${tombolUnduh(m, berkas, 'btn-ungu')}</div></div>`;
 }
 function renderPesan(m){
   if(adalahPin(m)) return '';
   if(m.dari === 'SISTEM') return `<div class="sistem"><span>${esc(m.teks)}</span></div>`;
   const u = uraikan(m);
-  if(tahapStatus(u.isi) > 0){
-    const ringkas = u.isi.length > 160 ? u.isi.slice(0, 160) + '…' : u.isi;
-    return `<div class="penanda"><span><b>${esc(NAMA[m.dari] || m.dari)}</b> · ${esc(ringkas)} · ${jam(m.ts)}</span></div>`;
+  // Kepala status "STATUS: DIBACA/KERJA/SELESAI" di awal pesan: bila pesannya
+  // HANYA status (pendek), tampilkan sebagai penanda kecil seperti biasa.
+  // Bila sesudah kepala status masih ada isi panjang (laporan akhir agen),
+  // tampilkan sebagai gelembung chat biasa — kepala statusnya jadi lencana —
+  // supaya balasan akhir agen tidak tenggelam jadi penanda kecil terpotong.
+  let statusKepala = tahapStatus(u.isi);
+  let isiTampil = u.isi;
+  if(statusKepala > 0){
+    isiTampil = u.isi.replace(/^STATUS:\s*(DIBACA|KERJA|SELESAI)\b[^\S\n]*[:\-–]?\s*/i, '').trim();
+    if(!isiTampil || u.isi.length <= 160){
+      const ringkas = u.isi.length > 160 ? u.isi.slice(0, 160) + '…' : u.isi;
+      return `<div class="penanda"><span><b>${esc(NAMA[m.dari] || m.dari)}</b> · ${esc(ringkas)} · ${jam(m.ts)}</span></div>`;
+    }
   }
+  const balasanAkhir = m.dari !== 'IRVAN' && (statusKepala === 3 || /^\s*SELESAI\b/i.test(u.isi));
   const sendiri = m.dari === 'IRVAN';
   const baru = m.id > sesiBatasBaru && !sendiri;
   let dalam = '';
-  if(!sendiri) dalam += `<div class="g-nama" style="color:${WARNA[m.dari] || '#53bdeb'}">${esc(NAMA[m.dari] || m.dari)}<span class="lencana">${esc(PERAN[m.dari] || 'Agen')}</span></div>`;
+  if(!sendiri) dalam += `<div class="g-nama" style="color:${WARNA[m.dari] || '#53bdeb'}">${esc(NAMA[m.dari] || m.dari)}<span class="lencana">${esc(PERAN[m.dari] || 'Agen')}</span>${balasanAkhir ? '<span class="lencana selesai">Selesai</span>' : ''}</div>`;
   if(m.untuk !== 'SEMUA') dalam += `<div class="untuk">untuk ${esc(NAMA[m.untuk] || m.untuk)}</div>`;
   if(u.kutipan){
     const idx = u.kutipan.cuplikan.indexOf(':');
@@ -586,9 +607,9 @@ function renderPesan(m){
         ? `<div style="margin-top:10px"><span class="acc-status ${kep.setuju ? 'ok' : 'no'}">${kep.setuju ? 'DISETUJUI' : 'DITOLAK'} · ${jam(kep.ts)}</span></div>`
         : `<div class="acc-aksi"><button class="btn-ungu" data-acc-setuju="${m.id}">Setujui</button><button class="btn-hantu" data-acc-tolak="${m.id}">Tolak</button></div>`) +
       `</div>`;
-  } else if(u.isi){
-    const panjang = u.isi.length > 600;
-    dalam += `<div class="isi ${panjang ? 'potong' : ''}">${esc(u.isi)}</div>${panjang ? '<div class="lanjut" data-lanjut="1">Baca selengkapnya</div>' : ''}`;
+  } else if(isiTampil){
+    const panjang = isiTampil.length > 600;
+    dalam += `<div class="isi ${panjang ? 'potong' : ''}">${esc(isiTampil)}</div>${panjang ? '<div class="lanjut" data-lanjut="1">Baca selengkapnya</div>' : ''}`;
   }
   const adalahPerintah = sendiri && !u.berkas && !/^\s*ACC (DISETUJUI|DITOLAK)\s*:/i.test(u.isi);
   if(adalahPerintah && m.untuk !== 'SEMUA'){
@@ -600,7 +621,7 @@ function renderPesan(m){
   const ukuranMeta = u.berkas ? `<span class="meta-ukuran" data-ukuran-id="${m.id}">memuat ukuran…</span>` : '';
   dalam += `<div class="meta">${ukuranMeta}${baru ? '<span class="pill-baru">BARU</span>' : ''}<span>${jam(m.ts)}</span><button class="pinlink ${terpin ? 'aktif' : ''}" data-pin="${m.id}" title="${terpin ? 'Lepas pin' : 'Sematkan pesan'}">${IKON_PIN}</button><button class="balaslink" data-balas="${m.id}">Balas</button></div>`;
   const ava = sendiri ? '' : `<div class="ava">${avatarSVG(m.dari, 36)}</div>`;
-  const baris = `<div class="baris ${sendiri ? 'kanan' : 'kiri'}" id="pesan-${m.id}">${ava}<div class="gelembung">${dalam}</div></div>`;
+  const baris = `<div class="baris ${sendiri ? 'kanan' : 'kiri'}${balasanAkhir ? ' akhir' : ''}" id="pesan-${m.id}">${ava}<div class="gelembung">${dalam}</div></div>`;
   return adalahPerintah ? baris + penandaResponHTML(m) : baris;
 }
 function rakit(list){
@@ -1148,31 +1169,127 @@ async function alihPin(id){
   }
   sidik = ''; muat();
 }
-async function unggahBlob(blob, nama){
-  el('hasil').textContent = 'Mengunggah ' + nama + '…';
-  const jalur = 'IRVAN/' + Date.now() + '-' + nama.replace(/[^a-zA-Z0-9._-]/g, '_');
+const BATAS_BAGIAN_WEB = 40 * 1024 * 1024;
+async function unggahSatuBagian(blob, jalur){
   const r = await fetch(SB + '/storage/v1/object/relay/' + jalur, {method: 'POST',
     headers: {apikey: KEY, Authorization: 'Bearer ' + KEY, 'Content-Type': blob.type || 'application/octet-stream'},
     body: blob});
-  if(!r.ok){ el('hasil').textContent = 'Unggah gagal, coba lagi.'; return; }
-  const url = SB + '/storage/v1/object/public/relay/' + jalur;
-  await kirimPesanMentah(el('tujuan').value, 'BERKAS|' + nama + '|' + url);
-  el('hasil').textContent = '';
-  idTerakhir = 0; sidik = ''; muat().then(() => window.scrollTo(0, document.body.scrollHeight));
+  if(!r.ok){
+    let pesan = 'HTTP ' + r.status;
+    try{ const j = await r.json(); if(j && j.message) pesan = j.message; }catch(e){}
+    if(r.status === 413 || /exceeded the maximum allowed size/i.test(pesan))
+      throw new Error('berkas terlalu besar untuk batas unggah server');
+    throw new Error(pesan);
+  }
+  return SB + '/storage/v1/object/public/relay/' + jalur;
 }
-function lampirkan(inp){
-  const f = inp.files[0]; if(!f) return;
-  unggahBlob(f, f.name);
+async function unggahBlob(blob, nama){
+  const tujuan = tujuanEfektif();
+  try{
+    el('hasil').textContent = 'Mengunggah ' + nama + ' (' + formatUkuran(blob.size) + ')…';
+    const dasar = 'IRVAN/' + Date.now() + '-' + nama.replace(/[^a-zA-Z0-9._-]/g, '_');
+    let teksPesan;
+    if(blob.size <= BATAS_BAGIAN_WEB){
+      const url = await unggahSatuBagian(blob, dasar);
+      teksPesan = 'BERKAS|' + nama + '|' + url;
+    } else {
+      // Berkas besar dipecah seperti protokol agen (BERKAS-BAGIAN, maks 40 MB
+      // per bagian) supaya tidak ditolak batas ukuran Supabase.
+      const jumlah = Math.ceil(blob.size / BATAS_BAGIAN_WEB);
+      const urls = [];
+      for(let i = 0; i < jumlah; i++){
+        el('hasil').textContent = 'Mengunggah ' + nama + ' — bagian ' + (i + 1) + ' dari ' + jumlah + '…';
+        urls.push(await unggahSatuBagian(blob.slice(i * BATAS_BAGIAN_WEB, (i + 1) * BATAS_BAGIAN_WEB), dasar + '.part' + String(i + 1).padStart(3, '0')));
+      }
+      teksPesan = 'BERKAS-BAGIAN|' + nama + '|' + urls.join('|');
+    }
+    const ok = await kirimPesanMentah(tujuan, teksPesan);
+    if(!ok){ el('hasil').textContent = 'Berkas terunggah, tapi pesan pengumumannya gagal terkirim. Coba lagi sebentar.'; return; }
+    el('hasil').textContent = 'Berkas terkirim: ' + nama;
+    idTerakhir = 0; sidik = ''; muat().then(() => window.scrollTo(0, document.body.scrollHeight));
+  }catch(e){
+    el('hasil').textContent = 'Unggah gagal: ' + (e && e.message ? e.message : 'periksa koneksi lalu coba lagi.');
+  }
+}
+async function lampirkan(inp){
+  const dipilih = [...(inp.files || [])];
   inp.value = '';
+  for(const f of dipilih) await unggahBlob(f, f.name);
+}
+function deteksiTag(teks){
+  // Tag @NAMA di dalam teks pesan: @ALVANDA, @ANANDA / @ANANDA-WARDA,
+  // @ORK-IRVAN, @SEMUA. Tag yang dikenali menentukan kolom "untuk".
+  const cocok = String(teks || '').match(/@([A-Za-z0-9_-]+)/g);
+  if(!cocok) return null;
+  const valid = new Set(['SEMUA', 'ALVANDA', 'ANANDA-WARDA', 'ORK-IRVAN', 'IRVAN']);
+  for(const a of agenData) valid.add(a.nama);
+  for(const t of cocok){
+    let n = t.slice(1).toUpperCase();
+    if(n === 'ANANDA') n = 'ANANDA-WARDA';
+    if(valid.has(n)) return n;
+  }
+  return null;
+}
+function tujuanEfektif(){
+  return deteksiTag(el('teks').value) || el('tujuan').value;
+}
+function perbaruiChipTag(){
+  const chip = el('chipTag'); if(!chip) return;
+  const tag = deteksiTag(el('teks').value);
+  const t = tag || el('tujuan').value;
+  if(!t || t === 'SEMUA'){ chip.style.display = 'none'; chip.innerHTML = ''; return; }
+  chip.style.display = 'inline-flex';
+  chip.innerHTML = 'Untuk: ' + esc(NAMA[t] || t) + (tag ? ' (dari tag @)' : '') +
+    '<button type="button" data-hapus-tag="1" title="Batalkan — kirim ke Semua">' + IKON_X + '</button>';
 }
 async function kirim(){
   const elm = el('teks');
   const teks = elm.value.trim();
   if(!teks) return;
-  const ok = await kirimPesanMentah(el('tujuan').value,
+  const ok = await kirimPesanMentah(tujuanEfektif(),
     balasKe ? `REPLY|${balasKe.id}|${balasKe.dari}: ${balasKe.potongan}|${teks}` : teks);
   el('hasil').textContent = ok ? '' : 'Gagal mengirim, coba lagi.';
-  if(ok){ elm.value = ''; elm.style.height = 'auto'; perbaruiTombolKirim(); batalBalas(); idTerakhir = 0; sidik = ''; muat().then(() => window.scrollTo(0, document.body.scrollHeight)); }
+  if(ok){ elm.value = ''; elm.style.height = 'auto'; perbaruiTombolKirim(); perbaruiChipTag(); batalBalas(); idTerakhir = 0; sidik = ''; muat().then(() => window.scrollTo(0, document.body.scrollHeight)); }
+}
+function simpanBlobKePerangkat(blob, nama){
+  const objUrl = URL.createObjectURL(blob);
+  const a = document.createElement('a');
+  a.href = objUrl;
+  a.download = nama;
+  document.body.appendChild(a);
+  a.click();
+  a.remove();
+  setTimeout(() => URL.revokeObjectURL(objUrl), 5000);
+}
+async function unduhSatuUrl(url, nama){
+  el('hasil').textContent = 'Mengunduh ' + nama + '…';
+  try{
+    const r = await fetch(url);
+    if(!r.ok) throw new Error('HTTP ' + r.status);
+    simpanBlobKePerangkat(await r.blob(), nama);
+    el('hasil').textContent = 'Selesai — ' + nama + ' tersimpan di folder Unduhan/Downloads perangkatmu.';
+  }catch(e){
+    el('hasil').textContent = 'Unduh langsung gagal, membuka tautan berkas di tab baru…';
+    window.open(url, '_blank');
+  }
+}
+async function unduhBerkasDariPesan(m){
+  const u = uraikan(m); if(!u.berkas) return;
+  const b = u.berkas;
+  if(b.urls.length === 1){ unduhSatuUrl(b.urls[0], b.nama); return; }
+  el('hasil').textContent = 'Mengunduh ' + b.nama + ' — menggabungkan ' + b.urls.length + ' bagian…';
+  try{
+    const potongan = [];
+    for(const url of b.urls){
+      const r = await fetch(url);
+      if(!r.ok) throw new Error('HTTP ' + r.status);
+      potongan.push(await r.blob());
+    }
+    simpanBlobKePerangkat(new Blob(potongan), b.nama);
+    el('hasil').textContent = 'Selesai — ' + b.nama + ' (utuh, ' + b.urls.length + ' bagian tergabung) tersimpan di folder Unduhan/Downloads perangkatmu.';
+  }catch(e){
+    el('hasil').textContent = 'Gagal menggabungkan bagian-bagian berkas. Periksa koneksi lalu coba lagi.';
+  }
 }
 function perbaruiTombolKirim(){
   el('btnKirim').classList.toggle('siap', el('teks').value.trim().length > 0 || sedangRekam);
@@ -1213,8 +1330,10 @@ function bukaDetail(id){
   html += `<div class="m-baris"><span class="m-label">Ukuran</span><span>${cacheUkuran[id] ? esc(cacheUkuran[id]) : 'memuat…'}</span></div>`;
   html += `<div class="m-baris"><span class="m-label">Bagian</span><span>${b.urls.length} berkas</span></div>`;
   b.urls.forEach((url, i) => {
-    html += `<div class="m-bagian"><span>${b.urls.length > 1 ? 'Bagian ' + (i + 1) + ' — ' : ''}${esc(b.nama)}</span><a class="btn-ungu" href="${url}" target="_blank" rel="noopener">${IKON_UNDUH}Unduh</a></div>`;
+    html += `<div class="m-bagian"><span>${b.urls.length > 1 ? 'Bagian ' + (i + 1) + ' dari ' + b.urls.length : esc(b.nama)}</span></div>`;
   });
+  html += `<div style="margin-top:12px">${tombolUnduh(m, b, 'btn-ungu')}</div>`;
+  html += `<div style="font-size:11.5px;color:var(--redup);margin-top:8px">${b.urls.length > 1 ? 'Tombol Unduh menggabungkan semua bagian jadi satu berkas utuh. ' : ''}Berkas tersimpan di folder Unduhan/Downloads perangkatmu.</div>`;
   html += `<div style="margin-top:14px"><button class="btn-hantu" data-goto="${m.id}" style="width:100%;justify-content:center">Buka pesan asal di ruang chat</button></div>`;
   el('modalIsi').innerHTML = html;
   el('modal').classList.add('tampil');
@@ -1246,9 +1365,7 @@ function bukaMedia(id){
   const b = u.berkas, url = b.urls[0], jenis = klasifikasiMedia(b.nama);
   if(jenis !== 'gambar' && jenis !== 'video'){ gotoPesan(id); return; }
   el('lbNama').textContent = b.nama;
-  const unduh = el('lbUnduh');
-  unduh.href = url;
-  unduh.setAttribute('download', b.nama);
+  lbSaatIni = {url, nama: b.nama};
   resetZoomLb();
   el('lbIsi').style.overflow = jenis === 'gambar' ? 'hidden' : '';
   el('lbIsi').innerHTML = jenis === 'video'
@@ -1264,6 +1381,7 @@ function tutupMedia(){
   el('lbIsi').style.overflow = '';
 }
 /* ===== Zoom gambar di lightbox: cubit dua jari (1x-4x), ketuk dua kali (1x <-> 2,2x), seret saat ter-zoom ===== */
+let lbSaatIni = null;
 const lbZ = { skala: 1, x: 0, y: 0, ox: null, oy: null, penunjuk: new Map(),
               cubitAwal: 0, skalaAwal: 1, tengahAwal: null, ketuk: null, toggleTerakhir: 0 };
 function lbImgEl(){ return el('lbIsi').querySelector('img'); }
@@ -1413,11 +1531,14 @@ el('teks').addEventListener('input', function(){
   this.style.height = 'auto';
   this.style.height = Math.min(this.scrollHeight, 110) + 'px';
   perbaruiTombolKirim();
+  perbaruiChipTag();
 });
+el('tujuan').addEventListener('change', perbaruiChipTag);
 el('btnKirim').addEventListener('click', () => { if(sedangRekam){ perekam.stop(); return; } kirim(); });
 el('modalTutup').addEventListener('click', () => el('modal').classList.remove('tampil'));
 el('modal').addEventListener('click', e => { if(e.target === el('modal')) el('modal').classList.remove('tampil'); });
 el('lbTutup').addEventListener('click', tutupMedia);
+el('lbUnduh').addEventListener('click', () => { if(lbSaatIni) unduhSatuUrl(lbSaatIni.url, lbSaatIni.nama); });
 el('lightbox').addEventListener('click', e => { if(e.target === el('lightbox') || e.target === el('lbIsi')) tutupMedia(); });
 document.addEventListener('keydown', e => { if(e.key === 'Escape') tutupMedia(); });
 document.addEventListener('click', e => {
@@ -1441,10 +1562,17 @@ document.addEventListener('click', e => {
     else if(jenis === 'cari'){ cari = ''; el('cariInput').value = ''; }
     renderSemua(); return;
   }
-  const bU = e.target.closest('[data-unduh]'); if(bU){
+  const bHT = e.target.closest('[data-hapus-tag]'); if(bHT){
+    el('tujuan').value = 'SEMUA';
+    el('teks').value = el('teks').value.replace(/@(ALVANDA|ANANDA(?:-WARDA)?|ORK-IRVAN|SEMUA)\b/gi, '').replace(/[ \t]{2,}/g, ' ');
+    perbaruiChipTag(); perbaruiTombolKirim();
+    return;
+  }
+  const bU = e.target.closest('[data-unduh-b]'); if(bU){
     e.preventDefault();
-    const m = PESAN_MAP.get(+bU.dataset.unduh);
-    if(m){ const u = uraikan(m); if(u.berkas) u.berkas.urls.forEach(url => { const a = document.createElement('a'); a.href = url; a.target = '_blank'; a.rel = 'noopener'; document.body.appendChild(a); a.click(); a.remove(); }); }
+    const m = PESAN_MAP.get(+bU.dataset.unduhB);
+    if(m) unduhBerkasDariPesan(m);
+    return;
   }
 });
 function mulaiRealtime(){
