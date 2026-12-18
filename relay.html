@@ -25,6 +25,15 @@ button{font-family:inherit}
 .k-status{font-size:11.5px;color:var(--redup);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .pill-untuksaya{background:transparent;border:1px solid var(--garis);color:var(--redup);border-radius:999px;padding:7px 13px;font-size:12.5px;font-weight:600;cursor:pointer;flex:none}
 .pill-untuksaya.aktif{background:var(--ungu2);border-color:transparent;color:#fff;box-shadow:0 3px 12px rgba(124,58,237,.45)}
+#barBangun{max-width:920px;margin:0 auto;padding:0 12px 10px;display:flex;align-items:center;gap:10px}
+.btn-bangun{flex:none;display:inline-flex;align-items:center;gap:7px;background:linear-gradient(135deg,var(--ungu2),#9333ea);border:none;color:#fff;border-radius:999px;padding:10px 18px;font-size:13.5px;font-weight:700;cursor:pointer;box-shadow:0 3px 14px rgba(124,58,237,.5);min-height:42px}
+.btn-bangun:active{transform:scale(.97)}
+.btn-bangun:disabled{opacity:.55;cursor:default;transform:none}
+.btn-bangun svg{width:17px;height:17px;fill:#fff;display:block}
+.bangun-catatan{font-size:11px;color:var(--redup);line-height:1.35;min-width:0}
+#toastBangun{position:fixed;left:50%;bottom:96px;transform:translateX(-50%) translateY(16px);background:#1d2b22;border:1px solid rgba(52,199,123,.55);color:#d9f5e5;border-radius:12px;padding:11px 16px;font-size:13px;font-weight:600;z-index:90;opacity:0;pointer-events:none;transition:opacity .25s,transform .25s;max-width:calc(100vw - 32px);text-align:center;box-shadow:0 8px 28px rgba(0,0,0,.5)}
+#toastBangun.tampil{opacity:1;transform:translateX(-50%) translateY(0)}
+#toastBangun.gagal{background:#2e1a1c;border-color:rgba(229,72,77,.6);color:#ffd9db}
 #barCari{max-width:920px;margin:0 auto;padding:0 12px 10px;display:none;align-items:center;gap:8px}
 #barCari.tampil{display:flex}
 #barCari .cari-bungkus{flex:1;display:flex;align-items:center;gap:8px;background:#14141d;border:1px solid var(--garis);border-radius:999px;padding:7px 13px}
@@ -297,6 +306,10 @@ body.tersembunyi *,body.tersembunyi *::before,body.tersembunyi *::after{animatio
     <button class="ikon-btn" id="btnCari" title="Cari pesan"><svg viewBox="0 0 24 24"><path d="M15.5 14h-.79l-.28-.27a6.5 6.5 0 1 0-.7.7l.27.28v.79l5 4.99L20.49 19l-4.99-5zm-6 0A4.5 4.5 0 1 1 14 9.5 4.5 4.5 0 0 1 9.5 14z"/></svg></button>
     <button class="pill-untuksaya" id="pillUntukSaya">Untuk Saya</button>
   </div>
+  <div id="barBangun">
+    <button class="btn-bangun" id="btnBangun" type="button" title="Kirim perintah bangun ke semua agen"><svg viewBox="0 0 24 24"><path d="M13 2 4.5 13.5H11L9.5 22 19 10h-6.5L13 2z"/></svg><span id="btnBangunTeks">Bangunkan Semua</span></button>
+    <div class="bangun-catatan">Mengirim perintah bangun ke semua agen. Agen tampil online saat cek terjadwalnya jalan.</div>
+  </div>
   <div id="barCari"><div class="cari-bungkus"><svg viewBox="0 0 24 24"><path d="M15.5 14h-.79l-.28-.27a6.5 6.5 0 1 0-.7.7l.27.28v.79l5 4.99L20.49 19l-4.99-5zm-6 0A4.5 4.5 0 1 1 14 9.5 4.5 4.5 0 0 1 9.5 14z"/></svg><input id="cariInput" type="text" placeholder="Cari pesan atau pengirim…"><button class="cari-tutup" id="cariTutup" title="Tutup pencarian"><svg viewBox="0 0 24 24"><path d="M19 6.41 17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12z"/></svg></button></div></div>
   <div id="barFilter"></div>
   <div id="stripStatus"></div>
@@ -308,7 +321,7 @@ body.tersembunyi *,body.tersembunyi *::before,body.tersembunyi *::after{animatio
   <div class="d-bagian">Ruang Percakapan</div>
   <button class="d-item" data-ruang="utama"><svg viewBox="0 0 24 24"><path d="M20 2H4a2 2 0 0 0-2 2v18l4-4h14a2 2 0 0 0 2-2V4a2 2 0 0 0-2-2z"/></svg>Ruang Utama</button>
   <button class="d-item" data-ruang="ALVANDA"><svg viewBox="0 0 24 24"><path d="M12 12a5 5 0 1 0-5-5 5 5 0 0 0 5 5zm0 2c-3.31 0-10 1.67-10 5v3h20v-3c0-3.33-6.69-5-10-5z"/></svg>Ruang Alvanda</button>
-  <button class="d-item" data-ruang="ANANDA-WARDA"><svg viewBox="0 0 24 24"><path d="M12 12a5 5 0 1 0-5-5 5 5 0 0 0 5 5zm0 2c-3.31 0-10 1.67-10 5v3h20v-3c0-3.33-6.69-5-10-5z"/></svg>Ruang Ananda Warda</button>
+  <button class="d-item" data-ruang="ANANDA-WARDA"><svg viewBox="0 0 24 24"><path d="M12 12a5 5 0 1 0-5-5 5 5 0 0 0 5 5zm0 2c-3.31 0-10 1.67-10 5v3h20v-3c0-3.33-6.69-5-10-5z"/></svg>Ruang Nara</button>
   <button class="d-item" data-ruang="transfer"><svg viewBox="0 0 24 24"><path d="M6.99 11 3 15l3.99 4v-3H14v-2H6.99v-3zM21 9l-3.99-4v3H10v2h7.01v3L21 9z"/></svg>Transfer Skill<span class="pill-hitung" id="hitungTransfer">0</span></button>
   <div class="d-bagian">Proyek</div>
   <div id="daftarProyek"><div class="d-kosong">Memuat…</div></div>
@@ -355,6 +368,7 @@ body.tersembunyi *,body.tersembunyi *::before,body.tersembunyi *::after{animatio
   </div>
 </div>
 
+<div id="toastBangun" role="status" aria-live="polite"></div>
 <div id="lightbox">
   <div class="lb-kepala">
     <div class="lb-nama" id="lbNama"></div>
@@ -374,10 +388,10 @@ body.tersembunyi *,body.tersembunyi *::before,body.tersembunyi *::after{animatio
 const SB = "https://kzcibfqzhdidlndxcfjo.supabase.co", KEY = "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6Imt6Y2liZnF6aGRpZGxuZHhjZmpvIiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTU1NzQ2NDUsImV4cCI6MjExMTE1MDY0NX0.QLupI9jY6h2B76lPrtncRN83A9STbF8BY5nB1HP5csQ";
 const H = {apikey: KEY, Authorization: "Bearer " + KEY};
 const WARNA = {"ORK-IRVAN":"#D97757","ALVANDA":"#0e9f8a","ANANDA-WARDA":"#8b5cf6","IRVAN":"#7c3aed","SISTEM":"#55555f"};
-const NAMA = {"IRVAN":"Irvan","ORK-IRVAN":"ORK-IRVAN","ALVANDA":"Alvanda","ANANDA-WARDA":"Ananda Warda","SISTEM":"Sistem"};
+const NAMA = {"IRVAN":"Irvan","ORK-IRVAN":"ORK-IRVAN","ALVANDA":"Alvanda","ANANDA-WARDA":"Nara","SISTEM":"Sistem"};
 const PERAN = {"IRVAN":"OWNER","ORK-IRVAN":"Orkestrator","ALVANDA":"Agen","ANANDA-WARDA":"Agen","SISTEM":"Sistem"};
-const INISIAL = {"IRVAN":"IR","ORK-IRVAN":"OR","ALVANDA":"AL","ANANDA-WARDA":"AW","SISTEM":"SI"};
-const RUANG_NAMA = {utama:"Ruang Utama","ALVANDA":"Ruang Alvanda","ANANDA-WARDA":"Ruang Ananda Warda",transfer:"Transfer Skill"};
+const INISIAL = {"IRVAN":"IR","ORK-IRVAN":"OR","ALVANDA":"AL","ANANDA-WARDA":"NA","SISTEM":"SI"};
+const RUANG_NAMA = {utama:"Ruang Utama","ALVANDA":"Ruang Alvanda","ANANDA-WARDA":"Ruang Nara",transfer:"Transfer Skill"};
 const BATAS = 50;
 const IKON_BERKAS = '<svg viewBox="0 0 24 24"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8l-6-6zm2 16H8v-2h8v2zm0-4H8v-2h8v2zm-3-5V3.5L18.5 9H13z"/></svg>';
 const IKON_UNDUH = '<svg viewBox="0 0 24 24"><path d="M19 9h-4V3H9v6H5l7 7 7-7zM5 18v2h14v-2H5z"/></svg>';
@@ -1136,6 +1150,42 @@ async function kirimPesanMentah(untuk, teks){
     body: JSON.stringify({dari: 'IRVAN', untuk, teks})});
   return r.ok;
 }
+let toastBangunTimer = null;
+function tampilToastBangun(teks, gagal){
+  const t = el('toastBangun');
+  t.textContent = teks;
+  t.classList.toggle('gagal', !!gagal);
+  t.classList.add('tampil');
+  clearTimeout(toastBangunTimer);
+  toastBangunTimer = setTimeout(() => t.classList.remove('tampil'), 4200);
+}
+let sedangBangun = false;
+async function bangunkanSemua(){
+  if(sedangBangun) return;
+  sedangBangun = true;
+  const btn = el('btnBangun'), label = el('btnBangunTeks');
+  btn.disabled = true;
+  label.textContent = 'Mengirim…';
+  const teks = 'BANGUNKAN SEMUA — Irvan menekan tombol Bangunkan Semua di Muse Relay. '
+    + 'Segera jalankan python3 relay.py hadir lalu python3 relay.py cek, '
+    + 'kerjakan semua tugas yang masuk, laporkan progres/SELESAI di relay, '
+    + 'dan pastikan cek terjadwal tiap 5 menitmu aktif supaya tetap online.';
+  let ok = false;
+  try{ ok = await kirimPesanMentah('SEMUA', teks); }catch(e){ ok = false; }
+  if(ok){
+    label.textContent = 'Terkirim ✓';
+    tampilToastBangun('Pesan bangun terkirim ke semua agen. Agen online saat cek terjadwalnya jalan.');
+    sidik = ''; muat();
+  } else {
+    label.textContent = 'Bangunkan Semua';
+    tampilToastBangun('Gagal mengirim pesan bangun, coba lagi.', true);
+  }
+  setTimeout(() => {
+    sedangBangun = false;
+    btn.disabled = false;
+    label.textContent = 'Bangunkan Semua';
+  }, ok ? 15000 : 1500);
+}
 function siapkanBalas(id){
   const m = PESAN_MAP.get(id); if(!m) return;
   const potongan = m.teks.replace(/\|/g, ' ').replace(/\n/g, ' ').slice(0, 80);
@@ -1225,7 +1275,7 @@ function deteksiTag(teks){
   for(const a of agenData) valid.add(a.nama);
   for(const t of cocok){
     let n = t.slice(1).toUpperCase();
-    if(n === 'ANANDA') n = 'ANANDA-WARDA';
+    if(n === 'ANANDA' || n === 'NARA') n = 'ANANDA-WARDA';
     if(valid.has(n)) return n;
   }
   return null;
@@ -1508,6 +1558,7 @@ el('itemGaleri').addEventListener('click', () => { tampilan = 'galeri'; renderSe
 el('itemPin').addEventListener('click', () => { tampilan = 'pin'; renderSemua(); tutupDrawer(); window.scrollTo(0, 0); });
 el('itemRingkasan').addEventListener('click', () => { tampilan = 'ringkasan'; ringkasanData = null; renderSemua(); tutupDrawer(); window.scrollTo(0, 0); });
 el('pillUntukSaya').addEventListener('click', () => { untukSaya = !untukSaya; if(tampilan !== 'chat'){ tampilan = 'chat'; } renderSemua(); });
+el('btnBangun').addEventListener('click', bangunkanSemua);
 el('btnCari').addEventListener('click', () => {
   const bar = el('barCari');
   const tampil = bar.classList.toggle('tampil');
